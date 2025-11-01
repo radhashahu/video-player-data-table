@@ -1,0 +1,5 @@
+<app-video-player *ngIf="currentView === 'video'" (navigateToTable)="showDataTable()"></app-video-player>
+
+<app-data-table *ngIf="currentView === 'dataTable'" (navigateToVideo)="showVideoPlayer()"></app-data-table>
+
+<router-outlet />

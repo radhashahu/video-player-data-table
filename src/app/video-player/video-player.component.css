@@ -1,0 +1,113 @@
+.player-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 820px;
+    margin: auto;
+    background-color: #0e1a2a;
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.navigation-section {
+    width: 100%;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.nav-button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.nav-button:hover {
+    background-color: #0056b3;
+}
+
+.nav-button:active {
+    transform: scale(0.98);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.controls button {
+    background: #1b2b44;
+    border: none;
+    color: white;
+    font-size: 18px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.controls button:hover {
+    background: #2a426a;
+}
+
+.speed-label {
+    font-size: 14px;
+}
+
+.timer {
+    margin-left: auto;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.scrubber {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.timeline {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 8px;
+    background: #152238;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.thumb img {
+    width: 90px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.thumb span {
+    font-size: 11px;
+    color: #ccc;
+    margin-top: 3px;
+}
+
+.loading {
+    font-style: italic;
+    color: #aaa;
+}

@@ -1,0 +1,38 @@
+<div class="player-container">
+    <div class="navigation-section">
+        <button class="nav-button" (click)="onNavigateToTable()">
+            📊 Go to Data Table
+        </button>
+    </div>
+
+    <video #videoPlayer width="800" height="450" [src]="videoUrl"></video>
+
+    <div class="controls">
+        <button (click)="skip(-10)">⏪ 10s</button>
+        <button (click)="togglePlay()">{{ isPlaying ? '⏸' : '▶' }}</button>
+        <button (click)="skip(10)">⏩ 10s</button>
+
+        <label class="speed-label">
+            Speed:
+            <select (change)="changeSpeed($any($event.target).value)" [value]="playbackRate">
+                <option *ngFor="let rate of [0.5, 1, 1.5, 2]" [value]="rate">{{ rate }}x</option>
+            </select>
+        </label>
+
+        <div class="timer">
+            {{ currentTime | number:'1.0-0' }}s / {{ duration | number:'1.0-0' }}s
+        </div>
+    </div>
+
+    <input type="range" min="0" [max]="duration" [value]="currentTime" step="0.1" (input)="scrub($event)"
+        class="scrubber" />
+
+    <div *ngIf="loadingThumbnails" class="loading">Generating thumbnails...</div>
+
+    <div class="timeline" *ngIf="!loadingThumbnails">
+        <div *ngFor="let thumb of thumbnails" class="thumb" (click)="jumpTo(thumb.time)">
+            <img [src]="thumb.url" alt="thumbnail">
+            <span>{{ thumb.time | number:'1.0-0' }}s</span>
+        </div>
+    </div>
+</div>
